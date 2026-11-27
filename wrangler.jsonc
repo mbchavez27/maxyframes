@@ -1,0 +1,30 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "maxyframes",
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"workers_dev": true,
+	"preview_urls": true,
+	// Photo metadata, albums, tags. Create with: npx wrangler d1 create maxyframes
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "maxyframes",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle"
+		}
+	],
+	// Full-resolution originals. Create with: npx wrangler r2 bucket create maxyframes-originals
+	"r2_buckets": [
+		{
+			"binding": "PHOTOS",
+			"bucket_name": "maxyframes-originals"
+		}
+	]
+	// CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD: set in .dev.vars locally and as Worker secrets/vars in production.
+}
