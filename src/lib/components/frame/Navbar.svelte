@@ -1,0 +1,29 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	// TODO: hover underline, mobile menu panel (STYLE.md §3).
+	const links = [
+		{ href: '/photos', label: 'Photos' },
+		{ href: '/albums', label: 'Albums' }
+	] as const;
+</script>
+
+<header class="sticky top-0 z-50 bg-zinc-950">
+	<nav class="page-container flex h-14 items-center justify-between" aria-label="Main">
+		<a href={resolve('/')} class="font-display text-base font-semibold tracking-tight text-white">
+			<span class="text-primary">@</span>maxyframes
+		</a>
+		<ul class="flex gap-6">
+			{#each links as link (link.href)}
+				<li>
+					<a
+						href={resolve(link.href)}
+						class="font-body text-sm font-light text-zinc-400 transition-colors duration-200 hover:text-white"
+					>
+						{link.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</nav>
+	<div class="h-px bg-zinc-800"></div>
+</header>
