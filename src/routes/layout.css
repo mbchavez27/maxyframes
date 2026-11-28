@@ -2,12 +2,12 @@
 
 /* ── Tokens (STYLE.md §2) ───────────────────────────────────────────── */
 :root {
-	--background: #ffffff;
-	--foreground: #0f0f0f;
-	--primary: #09090b;
-	--primary-foreground: #ffffff;
-	--muted-foreground: #71717a;
-	--border: #e4e4e7;
+	--background: #000000;
+	--foreground: #fafafa;
+	--primary: #fafafa;
+	--primary-foreground: #09090b;
+	--muted-foreground: #a1a1aa;
+	--border: #27272a;
 	--ring: #71717a;
 	--radius: 0.625rem;
 }
@@ -79,7 +79,7 @@
 /* ── Base ───────────────────────────────────────────────────────────── */
 @layer base {
 	html {
-		background: var(--color-white);
+		background: var(--color-background);
 		overscroll-behavior-y: none;
 	}
 

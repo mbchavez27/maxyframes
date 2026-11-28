@@ -15,7 +15,7 @@
 	<title>maxyframes</title>
 </svelte:head>
 
-<div class="flex min-h-screen flex-col bg-white">
+<div class="flex min-h-screen flex-col bg-background">
 	<Navbar />
 	<main class="flex-1 pb-16">
 		{@render children()}

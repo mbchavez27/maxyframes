@@ -3,6 +3,6 @@
 </script>
 
 <PageHero title="Instagram" />
-<p class="page-container font-body text-sm font-light text-zinc-500">
+<p class="page-container font-body text-sm font-light text-zinc-400">
 	Coming soon. Syncing with Instagram ships after launch.
 </p>

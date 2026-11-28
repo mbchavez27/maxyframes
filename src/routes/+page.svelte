@@ -9,7 +9,7 @@
 <section class="page-container">
 	<SectionHeading number="1." title="Selected Work" divider={false} />
 	<!-- TODO: MasonryGrid of PhotoCard -->
-	<p class="font-body text-sm font-light text-zinc-500">
+	<p class="font-body text-sm font-light text-zinc-400">
 		{data.selectedPhotos.length} photos
 	</p>
 </section>
