@@ -116,7 +116,7 @@ The page is full width, white, with black bands: the navbar at the top, the hero
 
 **Navbar.** `sticky top-0 z-50 bg-zinc-950`, `h-14`, inside `page-container`, with a 1px `bg-zinc-800` divider under it.
 
-- Wordmark: `font-display text-base font-semibold tracking-tight text-white`, with a grey `@` prefix (`<span class="text-zinc-500">@</span>handle`).
+- Wordmark: `font-display text-lg md:text-xl leading-none font-semibold tracking-tight text-white`, ending in a grey full stop (`name<span class="text-zinc-500" aria-hidden="true">.</span>`). No `@` prefix. Under it sits the drawn rule: a 1px `bg-white` line (`mt-1.5 h-px w-8 animate-draw-rule`) that grows from 0 to 32px on load.
 - Links: `font-body text-sm font-light text-zinc-400 hover:text-white`, with a 1px `bg-white` underline that grows from `w-0` to `w-full` on hover (`transition-all duration-200`).
 - Mobile: a menu button opens a `border-t border-zinc-800` panel. Group labels are `text-xs tracking-widest uppercase text-zinc-600`, and nested links get an `border-l border-zinc-800 pl-3` indent.
 

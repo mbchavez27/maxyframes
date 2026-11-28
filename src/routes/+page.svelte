@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { Hero } from '#lib/features/hero/index.ts';
 	import SectionHeading from '#lib/components/shared/SectionHeading.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<Hero />
+<h1 class="sr-only">maxyframes</h1>
 <section class="page-container">
 	<SectionHeading number="1." title="Selected Work" divider={false} />
 	<!-- TODO: MasonryGrid of PhotoCard -->

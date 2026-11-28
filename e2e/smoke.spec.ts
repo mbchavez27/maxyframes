@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('home page renders the frame and one h1', async ({ page }) => {
 	await page.goto('/');
 
-	await expect(page.getByRole('link', { name: '@maxyframes' }).first()).toBeVisible();
+	await expect(page.getByRole('link', { name: 'maxyframes', exact: true }).first()).toBeVisible();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 });
 
