@@ -10,11 +10,11 @@
 	<title>{data.album.title} · maxyframes</title>
 </svelte:head>
 
-<PageHero title={data.album.title} description={data.album.description} />
+<PageHero title={data.album.title} description={data.album.description} centered />
 
-<ol class="divide-y divide-primary/10 page-container">
+<ol class="mt-10 space-y-16 page-container md:mt-14 md:space-y-24">
 	{#each data.album.photos as photo, i (photo.id)}
-		<li class="py-8 md:py-10">
+		<li>
 			<PhotoRow {photo} eager={i === 0} />
 		</li>
 	{/each}

@@ -14,7 +14,7 @@
 		height={photo.height}
 		loading={eager ? 'eager' : 'lazy'}
 		decoding="async"
-		class="block h-auto max-h-[85svh] w-auto max-w-full rounded-md"
+		class="block h-auto max-h-[85svh] w-auto max-w-full"
 	/>
 	<figcaption class="space-y-2">
 		{#if photo.title}
