@@ -47,6 +47,31 @@ After editing `wrangler.jsonc`, run `npm run cf-typegen`.
 Migrations are versioned in `drizzle/` and committed. Never edit an applied migration;
 add a new one. Do not use `drizzle-kit push` against remote data.
 
+## Docker
+
+The image runs the built Worker in `wrangler dev`, with D1 and R2 emulated on disk in
+`/data`. Production still runs on Cloudflare Workers.
+
+```sh
+cp .dev.vars.example .dev.vars   # optional: Cloudflare Access values
+docker compose up --build        # http://localhost:8787
+```
+
+Published releases push `ghcr.io/mbchavez27/maxyframes`.
+
+## CI/CD
+
+`.github/workflows/ci.yml` runs on every PR and push to `main`:
+
+- **check:** audit, lint, typecheck, unit and e2e tests, build
+- **lighthouse:** performance ≥ 0.95 and accessibility ≥ 0.9 on `/` and `/photos`
+- **docker:** builds the image on PRs that touch it
+- **preview:** uploads a preview version (`pr-<number>` alias) and comments the URL
+- **deploy:** on `main`, applies remote D1 migrations, then `wrangler deploy`
+
+Preview and deploy need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets,
+and the D1 id in `wrangler.jsonc` must be real.
+
 ## Structure
 
 ```

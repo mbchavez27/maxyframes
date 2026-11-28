@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: maxyframes:local
+    ports:
+      - '8787:8787'
+    # Copy .dev.vars.example to .dev.vars for the Cloudflare Access values.
+    env_file:
+      - path: .dev.vars
+        required: false
+    volumes:
+      - maxyframes-data:/data
+    restart: unless-stopped
+
+volumes:
+  maxyframes-data:

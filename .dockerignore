@@ -1,0 +1,12 @@
+node_modules
+.svelte-kit
+.wrangler
+.git
+.github
+playwright-report
+test-results
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.log
