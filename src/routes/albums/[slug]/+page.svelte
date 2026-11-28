@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHero from '#lib/components/shared/PageHero.svelte';
 	import { PhotoRow } from '#lib/features/photos/index.ts';
+	import { VoteButtons } from '#lib/features/votes/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -15,7 +16,11 @@
 <ol class="mt-10 space-y-16 page-container md:mt-14 md:space-y-24">
 	{#each data.album.photos as photo, i (photo.id)}
 		<li>
-			<PhotoRow {photo} eager={i === 0} />
+			<PhotoRow {photo} eager={i === 0}>
+				{#snippet actions()}
+					<VoteButtons photoId={photo.id} tally={data.votes[photo.id]} />
+				{/snippet}
+			</PhotoRow>
 		</li>
 	{/each}
 </ol>

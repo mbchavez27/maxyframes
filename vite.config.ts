@@ -16,6 +16,12 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
+	// SvelteKit excludes itself from client pre-bundling but not from the SSR environment. A pre-bundled
+	// SSR copy of @sveltejs/kit has its own ActionFailure/HttpError classes, so `fail()` / `error()` in
+	// app code stop matching the runtime's instanceof checks and every form action 500s in dev.
+	environments: {
+		ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } }
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

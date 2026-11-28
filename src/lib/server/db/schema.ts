@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 const id = () =>
 	text('id')
@@ -88,4 +88,23 @@ export const photoTags = sqliteTable(
 			.references(() => tags.id, { onDelete: 'cascade' })
 	},
 	(t) => [primaryKey({ columns: [t.photoId, t.tagId] })]
+);
+
+/**
+ * Anonymous thumbs up (1) / down (-1), one per browser per photo. `visitorId` is a random id from the
+ * `mf_visitor` cookie. No FK to photos: dev sample photos are not rows, so the vote action validates
+ * the photo instead, and deletePhoto must delete its votes.
+ */
+export const photoVotes = sqliteTable(
+	'photo_votes',
+	{
+		photoId: text('photo_id').notNull(),
+		visitorId: text('visitor_id').notNull(),
+		vote: integer('vote').notNull(),
+		createdAt: createdAt()
+	},
+	(t) => [
+		primaryKey({ columns: [t.photoId, t.visitorId] }),
+		index('photo_votes_photo_idx').on(t.photoId)
+	]
 );

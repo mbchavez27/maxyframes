@@ -26,3 +26,12 @@ test('an unknown album returns 404', async ({ request }) => {
 
 	expect(response.status()).toBe(404);
 });
+
+test('voting on a photo outside any album is rejected', async ({ request }) => {
+	const response = await request.post('/albums/does-not-exist?/vote', {
+		form: { photoId: 'nope', vote: '1' },
+		headers: { origin: 'http://localhost:4173', accept: 'application/json' }
+	});
+
+	expect(response.status()).toBe(404);
+});
