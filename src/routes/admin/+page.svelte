@@ -17,7 +17,7 @@
 			<li class="py-3.5">
 				<a
 					href={resolve(section.href)}
-					class="font-display font-semibold text-white hover:text-primary"
+					class="font-display font-medium text-white hover:text-primary"
 				>
 					{section.label}
 				</a>

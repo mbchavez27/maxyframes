@@ -56,14 +56,16 @@ Two variable fonts, self-hosted (`@fontsource-variable/*`):
 
 | Role                                    | Family                                           | Tailwind       |
 | --------------------------------------- | ------------------------------------------------ | -------------- |
-| Display (headings, titles, numbers)     | **Bricolage Grotesque Variable**                 | `font-display` |
-| Body (everything else)                  | **Public Sans Variable**                         | `font-body`    |
+| Display (headings, titles, numbers)     | **Geist Variable**                               | `font-display` |
+| Body (everything else)                  | **Geist Variable**                               | `font-body`    |
+| Camera metadata (date, exposure line)   | **Geist Mono Variable**                          | `font-mono`    |
 | Code-ish accents (hero word field only) | `ui-monospace, SFMono-Regular, Menlo, monospace` | system         |
 
 ```css
 @theme {
-	--font-display: 'Bricolage Grotesque Variable', sans-serif;
-	--font-body: 'Public Sans Variable', sans-serif;
+	--font-display: 'Geist Variable', sans-serif;
+	--font-body: 'Geist Variable', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 ```
 

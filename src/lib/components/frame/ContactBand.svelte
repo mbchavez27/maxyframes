@@ -9,7 +9,7 @@
 		class="flex flex-col gap-4 page-container not-italic sm:flex-row sm:items-end sm:justify-between"
 	>
 		<div>
-			<p class="font-display font-semibold text-white">{correspondent.name}</p>
+			<p class="font-display font-medium text-white">{correspondent.name}</p>
 			<p class="mt-0.5 font-body text-sm font-light text-zinc-400">
 				{correspondent.role} · {correspondent.location}
 			</p>

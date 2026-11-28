@@ -4,7 +4,7 @@
 
 <section class="relative flex min-h-[calc(100svh-3.5rem)] items-center bg-zinc-950">
 	<div class="page-container">
-		<h1 class="font-display text-3xl leading-snug font-semibold text-white md:text-5xl">
+		<h1 class="font-display text-3xl leading-snug font-medium text-white md:text-5xl">
 			maxyframes<span class="text-zinc-500">.</span>
 		</h1>
 		<div class="mt-6 h-px w-8 animate-draw-rule bg-white" aria-hidden="true"></div>

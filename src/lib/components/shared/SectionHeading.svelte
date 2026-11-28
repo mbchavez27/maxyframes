@@ -8,7 +8,7 @@
 </script>
 
 <div class={['pt-10 pb-4', divider && 'border-t border-primary/15']}>
-	<h2 class="font-display text-lg font-semibold text-white md:text-xl">
+	<h2 class="font-display text-lg font-medium text-white md:text-xl">
 		<span class="mr-2 text-zinc-400 tabular-nums">{number}</span>{title}
 	</h2>
 </div>

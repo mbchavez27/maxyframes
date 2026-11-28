@@ -18,7 +18,7 @@
 	/>
 	<figcaption class="space-y-2">
 		{#if photo.title}
-			<p class="font-display text-base font-semibold text-white">{photo.title}</p>
+			<p class="font-display text-base font-medium text-white">{photo.title}</p>
 		{/if}
 		<PhotoExifList exif={photo.exif} />
 	</figcaption>
