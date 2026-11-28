@@ -14,7 +14,7 @@ export type ContactLink = {
 
 export const correspondent: Correspondent = {
 	name: 'Max Benedict Chavez',
-	role: 'Photographer',
+	role: 'Hobby photographer, just starting out',
 	location: 'Manila, Philippines'
 };
 
