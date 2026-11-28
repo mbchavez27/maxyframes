@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Exif } from '../domain/exif.domain';
 
 /** What a gallery card needs. Read model, shaped for the view. */
 export const photoCardSchema = z.object({
@@ -7,10 +8,15 @@ export const photoCardSchema = z.object({
 	title: z.string(),
 	width: z.number().int().positive(),
 	height: z.number().int().positive(),
-	src: z.string()
+	src: z.string(),
+	/** The album this photo opens on the home wall. */
+	albumSlug: z.string().optional()
 });
 
 export type PhotoCard = z.infer<typeof photoCardSchema>;
+
+/** One row on an album page: the photo plus its camera settings. An empty title means untitled. */
+export type AlbumPhoto = Omit<PhotoCard, 'albumSlug'> & { readonly exif: Exif };
 
 /** Admin upload/edit form. Re-validated on the server in the form action. */
 export const photoFormSchema = z.object({

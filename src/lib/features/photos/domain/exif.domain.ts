@@ -9,4 +9,25 @@ export interface Exif {
 	readonly iso?: number;
 }
 
-// TODO: formatExposure(exif) → "35mm · ƒ/1.8 · 1/250s · ISO 200" (STYLE.md §7 separators)
+/** "35mm · ƒ/2.8 · 1/250s · ISO 200", skipping whatever the file did not record. */
+export function formatExposure(exif: Exif): string {
+	const parts = [
+		exif.focalLength === undefined ? undefined : `${exif.focalLength}mm`,
+		exif.aperture === undefined ? undefined : `ƒ/${exif.aperture}`,
+		exif.shutterSpeed === undefined ? undefined : `${exif.shutterSpeed}s`,
+		exif.iso === undefined ? undefined : `ISO ${exif.iso}`
+	];
+	return parts.filter((part) => part !== undefined).join(' · ');
+}
+
+const takenAtFormat = new Intl.DateTimeFormat('en-US', {
+	month: 'short',
+	day: 'numeric',
+	year: 'numeric',
+	timeZone: 'UTC'
+});
+
+/** "Nov 12, 2026". Fixed locale and UTC so server and browser render the same text. */
+export function formatTakenAt(date: Date): string {
+	return takenAtFormat.format(date);
+}

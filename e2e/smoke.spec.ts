@@ -20,3 +20,9 @@ test('admin is closed until Cloudflare Access verification exists', async ({ req
 
 	expect(response.status()).toBe(403);
 });
+
+test('an unknown album returns 404', async ({ request }) => {
+	const response = await request.get('/albums/does-not-exist');
+
+	expect(response.status()).toBe(404);
+});
