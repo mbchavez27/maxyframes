@@ -4,11 +4,11 @@
 :root {
 	--background: #ffffff;
 	--foreground: #0f0f0f;
-	--primary: #9b1c1c;
+	--primary: #09090b;
 	--primary-foreground: #ffffff;
 	--muted-foreground: #71717a;
 	--border: #e4e4e7;
-	--ring: #dc2626;
+	--ring: #71717a;
 	--radius: 0.625rem;
 }
 
@@ -53,7 +53,7 @@
 		}
 	}
 
-	/* The maroon hairline under the hero line grows 0 → 32px. */
+	/* The hairline under the hero line grows 0 → 32px. */
 	@keyframes draw-rule {
 		from {
 			width: 0;
@@ -64,10 +64,9 @@
 	}
 }
 
-/* ── Utilities (STYLE.md §2, §3) ────────────────────────────────────── */
+/* ── Utilities (STYLE.md §2) ────────────────────────────────────── */
+/* Full width: no max-width, only a responsive gutter. */
 @utility page-container {
-	max-width: var(--container-6xl);
-	margin-inline: auto;
 	padding-inline: --spacing(6);
 	@variant sm {
 		padding-inline: --spacing(10);
@@ -77,17 +76,10 @@
 	}
 }
 
-/* Fitted to the original curtain photo, so it costs no download. */
-@utility bg-curtain {
-	background:
-		radial-gradient(56% 187% at 47.5% 17.7%, rgb(0 0 0 / 0) 38.2%, rgb(0 0 0 / 0.069) 100%),
-		linear-gradient(to bottom, #c80000, #b50000 36%, #a40000);
-}
-
 /* ── Base ───────────────────────────────────────────────────────────── */
 @layer base {
 	html {
-		background: var(--color-zinc-950);
+		background: var(--color-white);
 		overscroll-behavior-y: none;
 	}
 

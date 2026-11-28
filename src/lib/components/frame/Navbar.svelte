@@ -8,9 +8,9 @@
 </script>
 
 <header class="sticky top-0 z-50 bg-zinc-950">
-	<nav class="page-container flex h-14 items-center justify-between" aria-label="Main">
+	<nav class="flex h-14 items-center justify-between page-container" aria-label="Main">
 		<a href={resolve('/')} class="font-display text-base font-semibold tracking-tight text-white">
-			<span class="text-primary">@</span>maxyframes
+			<span class="text-zinc-500">@</span>maxyframes
 		</a>
 		<ul class="flex gap-6">
 			{#each links as link (link.href)}
