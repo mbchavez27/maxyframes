@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ProgressiveBlur from '#lib/components/shared/ProgressiveBlur.svelte';
 </script>
 
 <!-- Progressive-fade navbar: blur and darkness are strongest at the very top and melt into the page,
@@ -7,13 +8,11 @@
      wordmark takes the pointer, so the fade never blocks the photos underneath. -->
 <header class="pointer-events-none sticky top-0 z-50 h-0">
 	<div class="relative h-24">
-		<div class="absolute inset-0" aria-hidden="true">
-			<div class="blur-layer blur-1"></div>
-			<div class="blur-layer blur-2"></div>
-			<div class="blur-layer blur-3"></div>
-			<div class="blur-layer blur-4"></div>
-			<div class="absolute inset-0 bg-linear-to-b from-black/60 via-black/25 to-transparent"></div>
-		</div>
+		<ProgressiveBlur edge="top" />
+		<div
+			class="absolute inset-0 bg-linear-to-b from-black/60 via-black/25 to-transparent"
+			aria-hidden="true"
+		></div>
 
 		<div class="relative flex h-14 items-center justify-center">
 			<a
@@ -26,32 +25,3 @@
 		</div>
 	</div>
 </header>
-
-<style>
-	/* Stacked blurs: each is stronger but masked to a shorter band at the top,
-	   so the blur ramps down smoothly instead of ending in a hard edge. */
-	.blur-layer {
-		position: absolute;
-		inset: 0;
-	}
-
-	.blur-1 {
-		backdrop-filter: blur(1px);
-		mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
-	}
-
-	.blur-2 {
-		backdrop-filter: blur(3px);
-		mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 85%);
-	}
-
-	.blur-3 {
-		backdrop-filter: blur(6px);
-		mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 65%);
-	}
-
-	.blur-4 {
-		backdrop-filter: blur(12px);
-		mask-image: linear-gradient(to bottom, black 0%, black 15%, transparent 45%);
-	}
-</style>
