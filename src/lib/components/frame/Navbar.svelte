@@ -19,8 +19,9 @@
 				href={resolve('/')}
 				class="pointer-events-auto flex flex-col items-center font-display text-lg leading-none font-extralight tracking-tighter text-white drop-shadow-[0_1px_4px_rgb(0_0_0/0.5)] md:text-xl"
 			>
-				<span>maxyframes</span>
-				<span class="mt-1.5 block h-px w-8 animate-draw-rule bg-white" aria-hidden="true"></span>
+				<span class="intro animate-fade-in">maxyframes</span>
+				<span class="intro mt-1.5 block h-px w-8 animate-draw-rule bg-white" aria-hidden="true"
+				></span>
 			</a>
 		</div>
 	</div>

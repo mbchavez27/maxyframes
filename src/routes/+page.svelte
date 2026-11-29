@@ -12,7 +12,7 @@
 	{#if data.photos.length > 0}
 		<MasonryGrid>
 			{#each data.photos as photo, i (photo.id)}
-				<PhotoTile {photo} eager={i < 3} />
+				<PhotoTile {photo} eager={i < 3} delay={Math.min(i, 8) * 90} />
 			{/each}
 		</MasonryGrid>
 	{:else}

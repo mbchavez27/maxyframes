@@ -1,8 +1,18 @@
 <script lang="ts">
+	import { developWhenLoaded } from '#lib/motion/develop-when-loaded.ts';
 	import { resolve } from '$app/paths';
 	import type { PhotoCard } from '../schemas/photo.schema';
 
-	let { photo, eager = false }: { photo: PhotoCard; eager?: boolean } = $props();
+	let {
+		photo,
+		eager = false,
+		delay = 0
+	}: {
+		photo: PhotoCard;
+		eager?: boolean;
+		/** Intro stagger: how long (ms) this photo waits before developing in. */
+		delay?: number;
+	} = $props();
 </script>
 
 <!-- A photo on the wall. Opens its album when it has one; the title fades in on hover or focus. -->
@@ -14,7 +24,10 @@
 		height={photo.height}
 		loading={eager ? 'eager' : 'lazy'}
 		decoding="async"
-		class="block h-auto w-full"
+		class="intro block h-auto w-full animate-develop"
+		style:animation-delay="{delay}ms"
+		data-develop="pending"
+		{@attach developWhenLoaded}
 	/>
 	{#if photo.title}
 		<span
