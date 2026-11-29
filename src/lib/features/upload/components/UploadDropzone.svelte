@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { onDestroy } from 'svelte';
-	import type { UploadMetaInput } from '../schemas/upload.schema';
+	import { exifSummary } from '#lib/features/photos/index.ts';
+	import { uploadExifSchema, type UploadMetaInput } from '../schemas/upload.schema';
 	import { extractExif } from '../services/extract-exif.service';
 	import { resizeImage } from '../services/resize-image.service';
 	import { uploadPhoto } from '../services/upload-photo.service';
@@ -18,6 +19,8 @@
 		preview: string;
 		status: 'queued' | 'preparing' | 'uploading' | 'done' | 'error';
 		progress: number;
+		/** What the file's metadata says, shown as soon as it's read. */
+		found?: string;
 		error?: string;
 	};
 
@@ -62,7 +65,11 @@
 		if (!isAccepted(type)) return;
 		item.status = 'preparing';
 		try {
-			const [exif, sized] = await Promise.all([extractExif(item.file), resizeImage(item.file)]);
+			// Metadata first (fast), so it shows while the photo is resized and uploaded.
+			const exif = await extractExif(item.file);
+			const shown = uploadExifSchema.safeParse(exif);
+			item.found = (shown.success && exifSummary(shown.data)) || 'No camera data in file';
+			const sized = await resizeImage(item.file);
 			const meta: UploadMetaInput = {
 				title: '',
 				width: sized.width,
@@ -163,7 +170,12 @@
 			{#each items as item (item.key)}
 				<li class="flex items-center gap-4 py-3">
 					<img src={item.preview} alt="" class="h-12 w-16 object-cover" />
-					<span class="min-w-0 flex-1 truncate text-zinc-300">{item.file.name}</span>
+					<span class="min-w-0 flex-1">
+						<span class="block truncate text-zinc-300">{item.file.name}</span>
+						{#if item.found}
+							<span class="block truncate font-mono text-xs text-zinc-400">{item.found}</span>
+						{/if}
+					</span>
 					<span
 						class={[
 							'font-mono text-xs tabular-nums',

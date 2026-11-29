@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { formatShutter, toUploadExif } from '#lib/features/upload/domain/exif-mapping.ts';
+import {
+	formatShutter,
+	makerName,
+	toUploadExif
+} from '#lib/features/upload/domain/exif-mapping.ts';
 
 describe('formatShutter', () => {
 	it('prints fast speeds as fractions and slow ones in seconds', () => {
@@ -34,6 +38,16 @@ describe('toUploadExif', () => {
 		});
 	});
 
+	it('tidies corporate maker names', () => {
+		const camera = (Make: string, Model: string) => toUploadExif({ Make, Model }).camera;
+		expect(camera('OLYMPUS OPTICAL CO.,LTD', 'E-10')).toBe('Olympus E-10');
+		expect(camera('NIKON CORPORATION', 'NIKON Z 6')).toBe('Nikon Z 6');
+		expect(camera('OM Digital Solutions', 'OM-1')).toBe('OM System OM-1');
+		expect(camera('RICOH IMAGING COMPANY, LTD.', 'GR III')).toBe('Ricoh GR III');
+		expect(camera('SONY', 'ILCE-7M3')).toBe('Sony ILCE-7M3');
+		expect(camera('LEICA CAMERA AG', 'LEICA Q2')).toBe('Leica Q2');
+	});
+
 	it('keeps a model that already names its maker', () => {
 		expect(toUploadExif({ Make: 'Apple', Model: 'iPhone 15' }).camera).toBe('iPhone 15');
 		expect(toUploadExif({ Make: 'Canon', Model: 'Canon EOS R6' }).camera).toBe('Canon EOS R6');
@@ -42,5 +56,12 @@ describe('toUploadExif', () => {
 	it('drops missing and nonsensical values', () => {
 		expect(toUploadExif(undefined)).toEqual({});
 		expect(toUploadExif({ FNumber: -2, ISO: 'abc', Model: '   ' })).toEqual({});
+	});
+});
+
+describe('makerName', () => {
+	it('falls back to the first word, title-cased when it was all caps', () => {
+		expect(makerName('ACMECAM INDUSTRIES')).toBe('Acmecam');
+		expect(makerName('Xiaomi')).toBe('Xiaomi');
 	});
 });

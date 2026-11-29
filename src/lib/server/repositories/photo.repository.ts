@@ -127,6 +127,35 @@ export async function renamePhoto(db: Database, photoId: string, title: string):
 }
 
 /**
+ * Replace a photo's title and camera settings (typed in the CMS). Missing values clear that column.
+ * Returns false when the photo doesn't exist.
+ */
+export async function updatePhotoDetails(
+	db: Database,
+	photoId: string,
+	details: { title: string; exif: Exif }
+): Promise<boolean> {
+	const { title, exif } = details;
+	const updated = await db
+		.update(photos)
+		.set({
+			title,
+			takenAt: exif.takenAt ?? null,
+			camera: exif.camera ?? null,
+			lens: exif.lens ?? null,
+			focalLength: exif.focalLength ?? null,
+			aperture: exif.aperture ?? null,
+			shutterSpeed: exif.shutterSpeed ?? null,
+			iso: exif.iso ?? null,
+			updatedAt: new Date(),
+			version: sql`${photos.version} + 1`
+		})
+		.where(eq(photos.id, photoId))
+		.returning({ id: photos.id });
+	return updated.length > 0;
+}
+
+/**
  * Delete a photo's rows: its votes (no FK), album links and the photo. Albums that used it as the
  * cover move on to their next photo. Returns the original's R2 key so the caller can remove the
  * files, or undefined when the photo doesn't exist.

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { uploadMetaSchema } from '#lib/features/upload/schemas/upload.schema.ts';
+import {
+	photoDetailsFormSchema,
+	uploadMetaSchema
+} from '#lib/features/upload/schemas/upload.schema.ts';
 
 const valid = { title: ' First snow ', width: 6000, height: 4000, originalType: 'image/jpeg' };
 
@@ -28,5 +31,52 @@ describe('uploadMetaSchema', () => {
 		expect(uploadMetaSchema.safeParse({ ...valid, originalType: 'image/heic' }).success).toBe(
 			false
 		);
+	});
+});
+
+describe('photoDetailsFormSchema', () => {
+	it('reads typed-in camera settings from form strings', () => {
+		const details = photoDetailsFormSchema.parse({
+			photoId: 'p1',
+			title: ' Dusk ',
+			camera: 'Fujifilm X100V',
+			lens: '',
+			shutterSpeed: '1/250',
+			focalLength: '23',
+			aperture: '2',
+			iso: '400',
+			takenAt: '2026-11-12T08:10'
+		});
+		expect(details).toMatchObject({
+			title: 'Dusk',
+			camera: 'Fujifilm X100V',
+			shutterSpeed: '1/250',
+			focalLength: 23,
+			aperture: 2,
+			iso: 400
+		});
+		expect(details.lens).toBeUndefined();
+		expect(details.takenAt?.toISOString()).toBe('2026-11-12T08:10:00.000Z');
+	});
+
+	it('treats blank fields as cleared', () => {
+		const details = photoDetailsFormSchema.parse({
+			photoId: 'p1',
+			camera: ' ',
+			focalLength: '',
+			takenAt: ''
+		});
+		expect(details).toMatchObject({ title: '' });
+		expect(details.camera).toBeUndefined();
+		expect(details.focalLength).toBeUndefined();
+		expect(details.takenAt).toBeUndefined();
+	});
+
+	it('rejects nonsense numbers', () => {
+		const bad = (fields: Record<string, string>) =>
+			photoDetailsFormSchema.safeParse({ photoId: 'p1', ...fields }).success;
+		expect(bad({ iso: 'abc' })).toBe(false);
+		expect(bad({ aperture: '-1' })).toBe(false);
+		expect(bad({ iso: '200.5' })).toBe(false);
 	});
 });

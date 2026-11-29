@@ -31,3 +31,10 @@ const takenAtFormat = new Intl.DateTimeFormat('en-US', {
 export function formatTakenAt(date: Date): string {
 	return takenAtFormat.format(date);
 }
+
+/** One line for lists: "Fujifilm X100V · 23mm · ƒ/5.6 · 1/250s · ISO 200 · Nov 12, 2026". */
+export function exifSummary(exif: Exif): string {
+	return [exif.camera, formatExposure(exif), exif.takenAt && formatTakenAt(exif.takenAt)]
+		.filter(Boolean)
+		.join(' · ');
+}

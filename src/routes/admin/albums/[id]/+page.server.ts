@@ -1,9 +1,14 @@
 import { error, fail } from '@sveltejs/kit';
 import { z } from 'zod';
 import { albumFormSchema } from '#lib/features/albums/index.ts';
+import { photoDetailsFormSchema } from '#lib/features/upload/index.ts';
 import { getDatabase } from '#lib/server/db/database.ts';
 import { findAlbumById, updateAlbum } from '#lib/server/repositories/album.repository.ts';
-import { deletePhoto, renamePhoto } from '#lib/server/repositories/photo.repository.ts';
+import {
+	deletePhoto,
+	renamePhoto,
+	updatePhotoDetails
+} from '#lib/server/repositories/photo.repository.ts';
 import { deletePhotoObjects, photoBucket } from '#lib/server/storage/originals.storage.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -43,6 +48,18 @@ export const actions: Actions = {
 			return fail(404, { error: 'Photo not found' });
 		}
 		return { renamed: parsed.data.photoId };
+	},
+
+	updatePhotoDetails: async ({ request }) => {
+		const parsed = photoDetailsFormSchema.safeParse(Object.fromEntries(await request.formData()));
+		if (!parsed.success) {
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Invalid details' });
+		}
+		const { photoId, title, ...exif } = parsed.data;
+		if (!(await updatePhotoDetails(database(), photoId, { title, exif }))) {
+			return fail(404, { error: 'Photo not found' });
+		}
+		return { detailsSaved: photoId };
 	},
 
 	deletePhoto: async ({ request }) => {
