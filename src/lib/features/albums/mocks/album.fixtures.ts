@@ -1,5 +1,5 @@
 import { sampleAlbumPhotos } from '#lib/features/photos/index.ts';
-import type { AlbumDetail } from '../schemas/album.schema';
+import type { AlbumCard, AlbumDetail } from '../schemas/album.schema';
 
 /** An album page with sensible defaults; override only what the test or story cares about. */
 export function buildAlbumDetail(overrides: Partial<AlbumDetail> = {}): AlbumDetail {
@@ -30,4 +30,15 @@ const sampleAlbums: readonly AlbumDetail[] = [
 /** Placeholder album for local development until the album repository exists. */
 export function findSampleAlbum(slug: string): AlbumDetail | undefined {
 	return sampleAlbums.find((album) => album.slug === slug);
+}
+
+/** Placeholder album list for the CMS in local development until the album repository exists. */
+export function listSampleAlbums(): readonly AlbumCard[] {
+	return sampleAlbums.map((album, i) => ({
+		id: `album-${i + 1}`,
+		slug: album.slug,
+		title: album.title,
+		photoCount: album.photos.length,
+		coverSrc: album.photos[0]?.src
+	}));
 }
