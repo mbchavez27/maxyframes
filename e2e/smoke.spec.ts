@@ -15,7 +15,7 @@ test('home page has no detectable accessibility violations', async ({ page }) =>
 	expect(results.violations).toEqual([]);
 });
 
-test('admin is closed until Cloudflare Access verification exists', async ({ request }) => {
+test('admin rejects requests without an Access token', async ({ request }) => {
 	const response = await request.get('/admin/instagram');
 
 	expect(response.status()).toBe(403);
@@ -34,4 +34,12 @@ test('voting on a photo outside any album is rejected', async ({ request }) => {
 	});
 
 	expect(response.status()).toBe(404);
+});
+
+test('admin rejects a forged Access token', async ({ request }) => {
+	const response = await request.get('/admin', {
+		headers: { 'cf-access-jwt-assertion': 'eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6Im1lQGV2aWwifQ.c2ln' }
+	});
+
+	expect([403, 503]).toContain(response.status());
 });

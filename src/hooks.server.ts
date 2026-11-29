@@ -8,7 +8,7 @@ const isAdminPath = (pathname: string) =>
 
 export const handle: Handle = async ({ event, resolve }) => {
 	if (isAdminPath(event.url.pathname)) {
-		event.locals.admin = requireAdmin(event);
+		event.locals.admin = await requireAdmin(event);
 	}
 	return resolve(event);
 };

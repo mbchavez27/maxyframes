@@ -17,16 +17,30 @@ npm run db:migrate:local            # creates the local D1 under .wrangler/
 npm run dev
 ```
 
-`/admin` is open only under `vite dev`. Everywhere else it fails closed (403) until
-Access JWT verification is implemented in `src/lib/server/auth/access.ts`.
+`/admin` (the Studio) has no link on the site: bookmark it. Under `vite dev` it is open with a
+fixed `dev@localhost` admin. Everywhere else it requires a Cloudflare Access login, and the app
+re-verifies Access's signed token (`src/lib/server/auth/access.ts`), so it fails closed (403).
 
 ## Cloudflare resources
 
 1. **D1:** `npx wrangler d1 create maxyframes` → paste the id into `wrangler.jsonc`.
 2. **R2:** `npx wrangler r2 bucket create maxyframes-originals`.
-3. **Access:** Zero Trust → Access → Applications → self-hosted app on `<domain>/admin*`
-   (and `/api/admin*`), policy = your email. Set `CF_ACCESS_TEAM_DOMAIN` and
-   `CF_ACCESS_AUD` as Worker variables.
+3. **Access (Studio login):**
+   1. Zero Trust → Settings → Authentication: enable **One-time PIN** (and Google if you want it).
+   2. Zero Trust → Access → Applications → **Add → Self-hosted**: name `maxyframes studio`,
+      session duration `24 hours`, destinations `<domain>/admin*` and `<domain>/api/admin*`.
+   3. Policy: **Allow**, include **Emails** = your email only.
+   4. Copy the application's **AUD tag** and your **team domain** (`<team>.cloudflareaccess.com`)
+      into Worker variables `CF_ACCESS_AUD` and `CF_ACCESS_TEAM_DOMAIN`
+      (and into `.dev.vars` for `npm run preview`).
+   5. Optional, to match the site: Zero Trust → Settings → Custom pages → Access login page:
+      black background, white text, title `maxyframes`.
+   6. Once the custom domain is live, set `workers_dev` and `preview_urls` to `false` in
+      `wrangler.jsonc` so the Worker can't be reached without passing through Access.
+      (The app still rejects requests without a valid Access token either way.)
+
+   Sign in by opening `https://<domain>/admin`; **Sign out** in the Studio ends the Access session.
+
 4. **Images:** enable Image Transformations on the zone (serves `/cdn-cgi/image/...`).
 
 After editing `wrangler.jsonc`, run `npm run cf-typegen`.

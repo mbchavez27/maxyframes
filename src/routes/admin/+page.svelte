@@ -5,19 +5,18 @@
 	const sections = [
 		{ href: '/admin/photos', label: 'Photos' },
 		{ href: '/admin/photos/new', label: 'Upload' },
-		{ href: '/admin/albums', label: 'Albums' },
-		{ href: '/admin/instagram', label: 'Instagram' }
+		{ href: '/admin/albums', label: 'Albums' }
 	] as const;
 </script>
 
-<PageHero title="Admin" />
-<nav class="page-container" aria-label="Admin">
-	<ul class="divide-y divide-primary/10">
+<PageHero title="Studio" centered />
+<nav class="mt-8 page-container" aria-label="Studio">
+	<ul class="flex flex-col items-center gap-4">
 		{#each sections as section (section.href)}
-			<li class="py-3.5">
+			<li>
 				<a
 					href={resolve(section.href)}
-					class="font-display font-medium text-white hover:text-primary"
+					class="font-display text-lg font-light text-zinc-300 transition-colors duration-200 hover:text-white"
 				>
 					{section.label}
 				</a>
