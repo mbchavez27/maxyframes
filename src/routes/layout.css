@@ -31,6 +31,9 @@
 	--animate-reveal-on-load: reveal-on-load 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 	--animate-settle-on-load: settle-on-load 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 	--animate-draw-rule: draw-rule 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.4s both;
+	--animate-shutter-flash: shutter-flash 0.45s ease-out both;
+	--animate-develop: develop 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+	--animate-fade-in: fade-in 0.6s ease-out both;
 
 	/* Fade + rise; runs before JS (STYLE.md §6). */
 	@keyframes reveal-on-load {
@@ -51,6 +54,40 @@
 		}
 		to {
 			transform: translateY(0) scale(1);
+		}
+	}
+
+	/* Intro: a photo comes up from a bright, soft blur into a sharp print, like in the developer tray. */
+	@keyframes develop {
+		from {
+			opacity: 0;
+			filter: brightness(1.8) blur(6px);
+		}
+		to {
+			opacity: 1;
+			filter: none;
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	/* A photo flashes white like a camera flash when it is liked. */
+	@keyframes shutter-flash {
+		0% {
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.75;
+		}
+		100% {
+			opacity: 0;
 		}
 	}
 
@@ -98,7 +135,20 @@
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+/* The intro plays once per visit: app.html marks <html> once it has been seen. Unlayered on purpose,
+   so it beats the `animate-*` utilities (which live in Tailwind's utilities layer). */
+html.intro-seen .intro {
+	animation: none;
+}
+
+/* With JS, an intro photo waits for its pixels before developing (see develop-when-loaded.ts).
+   Without JS the class is never set, so the animation just runs. */
+html.js [data-develop='pending'] {
+	animation-play-state: paused;
 }

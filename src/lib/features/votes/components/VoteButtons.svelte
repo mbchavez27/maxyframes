@@ -3,7 +3,16 @@
 	import Aperture from '@lucide/svelte/icons/aperture';
 	import { applyVote, nextVote, type Vote, type VoteTally } from '../domain/vote.domain';
 
-	let { photoId, tally }: { photoId: string; tally: VoteTally } = $props();
+	let {
+		photoId,
+		tally,
+		onliked
+	}: {
+		photoId: string;
+		tally: VoteTally;
+		/** Called the moment a tap turns into a like (not on unlike), e.g. to flash the photo. */
+		onliked?: () => void;
+	} = $props();
 
 	// Optimistic tally while a vote is in flight; cleared once the server's numbers arrive.
 	let pending = $state<VoteTally | null>(null);
@@ -12,7 +21,9 @@
 
 	const submit: SubmitFunction = ({ submitter }) => {
 		const pressed = Number(submitter?.getAttribute('value')) as Vote;
-		pending = applyVote(shown, nextVote(shown.mine, pressed));
+		const next = nextVote(shown.mine, pressed);
+		pending = applyVote(shown, next);
+		if (next === 1) onliked?.();
 		return async ({ result, update }) => {
 			if (result.type === 'success') await update({ reset: false });
 			pending = null;
