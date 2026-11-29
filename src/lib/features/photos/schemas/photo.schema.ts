@@ -16,7 +16,11 @@ export const photoCardSchema = z.object({
 export type PhotoCard = z.infer<typeof photoCardSchema>;
 
 /** One row on an album page: the photo plus its camera settings. An empty title means untitled. */
-export type AlbumPhoto = Omit<PhotoCard, 'albumSlug'> & { readonly exif: Exif };
+export type AlbumPhoto = Omit<PhotoCard, 'albumSlug'> & {
+	readonly exif: Exif;
+	/** Small version for lists (the CMS); `src` is the full display size. */
+	readonly thumbSrc: string;
+};
 
 /** Admin upload/edit form. Re-validated on the server in the form action. */
 export const photoFormSchema = z.object({

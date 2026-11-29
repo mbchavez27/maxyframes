@@ -23,6 +23,7 @@ export function buildAlbumPhoto(overrides: Partial<AlbumPhoto> = {}): AlbumPhoto
 		width: 1200,
 		height: 800,
 		src: 'https://picsum.photos/seed/maxyframes/1200/800',
+		thumbSrc: 'https://picsum.photos/seed/maxyframes/1200/800',
 		exif: {},
 		...overrides
 	};
@@ -120,6 +121,7 @@ const toAlbumPhoto = (sample: SamplePhoto, i: number): AlbumPhoto =>
 		width: sample.width,
 		height: sample.height,
 		src: `https://picsum.photos/seed/maxyframes-${i + 1}/${sample.width}/${sample.height}`,
+		thumbSrc: `https://picsum.photos/seed/maxyframes-${i + 1}/${sample.width}/${sample.height}`,
 		exif: sample.exif
 	});
 

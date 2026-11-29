@@ -7,9 +7,22 @@
 
 <!-- Content Management System home: every album that exists, one per row. -->
 <section class="page-container py-8">
-	<h1 class="font-display text-lg font-medium text-white">
-		Albums <span class="font-light text-zinc-400 tabular-nums">({data.albums.length})</span>
-	</h1>
+	<div class="flex items-center justify-between gap-4">
+		<h1 class="font-display text-lg font-medium text-white">
+			Albums <span class="font-light text-zinc-400 tabular-nums">({data.albums.length})</span>
+		</h1>
+		<a
+			href={resolve('/admin/albums/new')}
+			class="border border-white/30 px-3 py-1.5 font-body text-xs font-light text-white transition-colors hover:bg-white hover:text-black"
+		>
+			+ New album
+		</a>
+	</div>
+	{#if data.samples}
+		<p class="mt-2 font-body text-xs font-light text-zinc-400">
+			Showing sample albums: your local database is empty. Create an album to start.
+		</p>
+	{/if}
 
 	{#if data.albums.length > 0}
 		<table class="mt-6 w-full text-left font-body text-sm font-light">
@@ -41,7 +54,18 @@
 								<div class="h-12 w-16 bg-zinc-900"></div>
 							{/if}
 						</td>
-						<td class="py-3 text-white">{album.title}</td>
+						<td class="py-3 text-white">
+							{#if data.samples}
+								{album.title}
+							{:else}
+								<a
+									href={resolve('/admin/albums/[id]', { id: album.id })}
+									class="underline-offset-4 hover:underline"
+								>
+									{album.title}
+								</a>
+							{/if}
+						</td>
 						<td class="hidden py-3 font-mono text-xs text-zinc-400 sm:table-cell">{album.slug}</td>
 						<td class="py-3 text-right text-zinc-300 tabular-nums">{album.photoCount}</td>
 						<td class="py-3 text-right">
@@ -57,6 +81,8 @@
 			</tbody>
 		</table>
 	{:else}
-		<p class="mt-6 font-body text-sm font-light text-zinc-400">No albums yet.</p>
+		<p class="mt-6 font-body text-sm font-light text-zinc-400">
+			No albums yet. Create one to start uploading.
+		</p>
 	{/if}
 </section>

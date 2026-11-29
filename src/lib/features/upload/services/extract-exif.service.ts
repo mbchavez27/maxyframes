@@ -1,8 +1,16 @@
+import { EXIF_TAGS, toUploadExif, type RawExif } from '../domain/exif-mapping';
+
 /**
- * Browser-only: read EXIF from the selected file before upload, so the form is prefilled.
- *
- * TODO: dynamic `import('exifr')` (keeps it off the critical path), call
- * exifr.parse(file, { pick: [...] }), map to the `Exif` value object, and validate
- * with Zod — EXIF is untrusted input. Never import this from server code.
+ * Browser-only: read the camera settings from a photo before upload. exifr is imported on demand so
+ * it stays off every other page. A file without EXIF (or that exifr can't read) just has none.
+ * The server re-validates the result: EXIF is untrusted input. Never import this from server code.
  */
-export {};
+export async function extractExif(file: File) {
+	try {
+		const { parse } = await import('exifr');
+		const raw = (await parse(file, { pick: [...EXIF_TAGS] })) as RawExif | undefined;
+		return toUploadExif(raw);
+	} catch {
+		return {};
+	}
+}

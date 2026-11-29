@@ -1,2 +1,3 @@
-// Public API for the admin upload feature. TODO: export UploadForm once implemented.
-export {};
+export { uploadExifSchema, uploadMetaSchema } from './schemas/upload.schema';
+export type { UploadMeta, UploadMetaInput } from './schemas/upload.schema';
+export { default as UploadDropzone } from './components/UploadDropzone.svelte';

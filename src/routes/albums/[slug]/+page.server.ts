@@ -1,8 +1,9 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Cookies } from '@sveltejs/kit';
-import { findSampleAlbum } from '#lib/features/albums/index.ts';
+import { findSampleAlbum, type AlbumDetail } from '#lib/features/albums/index.ts';
 import { emptyTally, nextVote, voteFormSchema } from '#lib/features/votes/index.ts';
 import { getDatabase } from '#lib/server/db/database.ts';
+import { findAlbumBySlug } from '#lib/server/repositories/album.repository.ts';
 import { setVote, tallyVotes } from '#lib/server/repositories/vote.repository.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -10,9 +11,12 @@ import type { Actions, PageServerLoad } from './$types';
 const VISITOR_COOKIE = 'mf_visitor';
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
-// TODO: album.repository findAlbumBySlug(slug) → AlbumDetail
-// Until the repository exists, serve placeholder albums in local dev only.
-const findAlbum = (slug: string) => (import.meta.env.DEV ? findSampleAlbum(slug) : undefined);
+/** The album from D1; in local dev, the sample albums fill in for slugs the database doesn't have. */
+async function findAlbum(slug: string): Promise<AlbumDetail | undefined> {
+	const db = getDatabase();
+	const album = db ? await findAlbumBySlug(db, slug) : undefined;
+	return album ?? (import.meta.env.DEV ? findSampleAlbum(slug) : undefined);
+}
 
 function visitorIdFrom(cookies: Cookies): string {
 	const existing = cookies.get(VISITOR_COOKIE);
@@ -29,7 +33,7 @@ function visitorIdFrom(cookies: Cookies): string {
 }
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
-	const album = findAlbum(params.slug);
+	const album = await findAlbum(params.slug);
 	if (!album) error(404, 'Album not found');
 
 	const db = getDatabase();
@@ -54,7 +58,7 @@ export const actions: Actions = {
 		const parsed = voteFormSchema.safeParse(Object.fromEntries(await request.formData()));
 		if (!parsed.success) return fail(400, { message: 'Invalid vote' });
 
-		const album = findAlbum(params.slug);
+		const album = await findAlbum(params.slug);
 		const { photoId, vote: pressed } = parsed.data;
 		if (!album?.photos.some((photo) => photo.id === photoId)) {
 			return fail(404, { message: 'Photo not found' });

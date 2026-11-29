@@ -43,3 +43,18 @@ test('admin rejects a forged Access token', async ({ request }) => {
 
 	expect([403, 503]).toContain(response.status());
 });
+
+test('photo uploads are rejected without an Access token', async ({ request }) => {
+	const response = await request.post('/api/admin/albums/any/photos', {
+		multipart: { meta: '{}' },
+		headers: { origin: 'http://localhost:4173' }
+	});
+
+	expect(response.status()).toBe(403);
+});
+
+test('original photo files are never served', async ({ request }) => {
+	const response = await request.get('/images/originals/anything.webp');
+
+	expect(response.status()).toBe(404);
+});

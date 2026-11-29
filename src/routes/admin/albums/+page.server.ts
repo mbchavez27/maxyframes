@@ -1,6 +1,5 @@
+import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => {
-	// TODO: list albums for editing
-	return {};
-};
+// The album list lives on the CMS home.
+export const load: PageServerLoad = () => redirect(307, '/admin');
